@@ -22,16 +22,13 @@ def generate_launch_description():
         launch_arguments={'serial_port': '/dev/rplidar'}.items()
     )
 
-    # Static transform publisher from base_link to laser (sensor mounting)
-    base_link_to_laser = Node(
-        package='tf2_ros',
-        executable='static_transform_publisher',
-        name='base_link_to_laser_transform',
-        arguments=['--x', '0', '--y', '0', '--z', '0.1',
-                   '--roll', '0', '--pitch', '0', '--yaw', '3.14159',
-                   '--frame-id', 'base_link', '--child-frame-id', 'laser'],
-        output='screen'
-    )
+    # NOTE: base_link -> laser is NOT published here any more. It now lives in
+    # the robot description (augs_bringup/urdf/kobuki_augs.urdf.xacro) as
+    # laser_joint, published by robot_state_publisher in the bringup container.
+    #
+    # The values that used to be hardcoded here (x=0, z=0.1) were wrong by
+    # 57 mm and 343 mm respectively; keeping the mount geometry in the URDF
+    # alongside the rest of the robot is what makes that checkable.
 
     # Foxglove bridge
     foxglove_bridge = Node(
@@ -44,7 +41,6 @@ def generate_launch_description():
     ld = LaunchDescription()
 
     ld.add_action(sllidar_launch)
-    ld.add_action(base_link_to_laser)
     ld.add_action(foxglove_bridge)
 
     return ld

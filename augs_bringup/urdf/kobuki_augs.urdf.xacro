@@ -222,11 +222,52 @@
     </inertial>
   </link>
 
-  <joint name="camera_joint" type="fixed">
-    <origin xyz="0.037 -0.002 0.559" rpy="0.0003 0.5032 -0.0309" />
-    <parent link="base_footprint"/>
-    <child link="camera_link" />
+  <!-- ===================================================================
+       Sensors carried by the custom two-part sensor mount.
+
+       The mount (custom-kobuki-hardware/sensor_mount.brep.ts) clamps the
+       TurtleBot top plate: RPLidar C1 above, RealSense D435i below on a
+       forward-facing wall. Its CAD frame has the origin at the center of the
+       4-hole clamp cross on the plate's TOP surface, +X forward / +Y left /
+       +Z up - the same convention as ROS, so these are pure translations.
+
+       Height stack-up (from the ground):
+         plate underside                       420.0 mm   (TurtleBot 2 top plate)
+         + plate thickness                       7.3      -> top surface 427.3
+         + mount TOP piece                       2.7      -> lidar base   430.0
+         + C1 scan plane above its base         23.1      -> laser        453.1
+       base_link sits 10.2 mm above base_footprint, so subtract that below.
+
+       X offset (57.15 mm = 2.25", a plate grid position) was measured
+       on-robot 2026-09-17 by ranging a flat wall, rotating 180 deg in place
+       and halving the difference - the wall distance cancels. Three
+       estimates agreed within 0.2 mm, and the return-to-start check closed
+       to 0.4 mm. The previous hardcoded transform had x=0 and z=0.1, i.e.
+       57 mm and 343 mm of error.
+       =================================================================== -->
+
+  <!-- RPLidar C1. Centered on the clamp cross, so y = 0 by construction.
+       yaw = pi: the C1's zero-angle faces the robot's rear (verified on-robot - a wall ahead of the robot reads at laser bearing 180 deg). -->
+  <joint name="laser_joint" type="fixed">
+    <origin xyz="0.05715 0 0.4429" rpy="0 0 ${M_PI}" />
+    <parent link="base_link"/>
+    <child link="laser" />
   </joint>
-  <link name="camera_link"/>
+  <link name="laser"/>
+
+  <!-- RealSense D435i mounting face: the front face of the mount's camera
+       wall, where the camera's rear M3 holes (45 mm apart) bolt on.
+       CAD X +52, Z -37.3 from the clamp-cross origin; camera aims +X.
+
+       NOTE: this is the MOUNTING FACE, not the camera's optical center. The
+       offset from this face to the D435's own camera_link (and its optical
+       frames) comes from realsense2_description and is added when the driver
+       is integrated - see KOB-108/109/110. Deliberately not guessed here. -->
+  <joint name="camera_mount_joint" type="fixed">
+    <origin xyz="0.10915 0 0.3798" rpy="0 0 0" />
+    <parent link="base_link"/>
+    <child link="camera_mount_link" />
+  </joint>
+  <link name="camera_mount_link"/>
 
 </robot>
