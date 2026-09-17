@@ -1,0 +1,18 @@
+{
+  "name": "custom-kobuki-hardware",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "./brep export sensor_mount.brep.ts --stl --out .",
+    "build:all": "./brep export sensor_mount.brep.ts --all --out .",
+    "preview": "./brep verify sensor_mount.brep.ts --serve"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "brepjs-cad": "^0.45.0"
+  }
+}

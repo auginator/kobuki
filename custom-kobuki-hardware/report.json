@@ -1,0 +1,370 @@
+{
+  "ok": true,
+  "shapeType": "Compound",
+  "checks": [
+    {
+      "name": "allBodiesValid",
+      "passed": true
+    },
+    {
+      "name": "positiveVolume",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "volume": 95710.50380151349,
+    "centerOfMass": [
+      8.229032975442161,
+      -8.112809679164585e-16,
+      -10.217729968963022
+    ],
+    "area": 47067.67053696772,
+    "bounds": {
+      "xMin": -48,
+      "xMax": 52,
+      "yMin": -48,
+      "yMax": 48,
+      "zMin": -50,
+      "zMax": 2.7
+    }
+  },
+  "errors": [],
+  "errorInfos": [],
+  "hints": [],
+  "assertions": [
+    {
+      "name": "bounds.xMin",
+      "expected": -48,
+      "actual": -48,
+      "passed": true
+    },
+    {
+      "name": "bounds.xMax",
+      "expected": 52,
+      "actual": 52,
+      "passed": true
+    },
+    {
+      "name": "bounds.yMin",
+      "expected": -48,
+      "actual": -48,
+      "passed": true
+    },
+    {
+      "name": "bounds.yMax",
+      "expected": 48,
+      "actual": 48,
+      "passed": true
+    },
+    {
+      "name": "bounds.zMin",
+      "expected": -50,
+      "actual": -50,
+      "passed": true
+    },
+    {
+      "name": "bounds.zMax",
+      "expected": 2.7,
+      "actual": 2.7,
+      "passed": true
+    }
+  ],
+  "notes": [
+    "shapeType is Compound with 2 solids. If this is meant to be ONE part, the bodies are NOT welded — give the operands a real overlap and fuseAll(shapes, { unsafe: true }). If it is a deliberate assembly, this is expected. Run --metrics to see whether the bodies touch (a failed weld) or sit apart (an assembly)."
+  ],
+  "topology": {
+    "faceCount": 98,
+    "edgeCount": 246,
+    "wireCount": 140,
+    "vertexCount": 164,
+    "manifold": true
+  },
+  "bodies": [
+    {
+      "index": 0,
+      "volume": 23815.22087820407,
+      "bounds": {
+        "xMin": -48,
+        "xMax": 48,
+        "yMin": -48,
+        "yMax": 48,
+        "zMin": -7,
+        "zMax": 2.7
+      },
+      "valid": true
+    },
+    {
+      "index": 1,
+      "volume": 71895.2829233094,
+      "bounds": {
+        "xMin": -48,
+        "xMax": 52,
+        "yMin": -48,
+        "yMax": 48,
+        "zMin": -50,
+        "zMax": -7.299999999999997
+      },
+      "valid": true
+    }
+  ],
+  "bodyRelations": [
+    {
+      "a": 0,
+      "b": 1,
+      "relation": "separate"
+    }
+  ],
+  "manufacturability": {
+    "violations": [],
+    "minRadius": 1.4500000000000002,
+    "bores": [
+      {
+        "radius": 1.4500000000000002,
+        "axisOrigin": [
+          -21.5,
+          -21.5,
+          2.1500000000000004
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          -9.860761315262648e-32,
+          -38.1,
+          -2.1500000000000004
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.4500000000000002,
+        "axisOrigin": [
+          21.5,
+          -21.5,
+          2.1500000000000004
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          -38.1,
+          -1.5543122344752192e-15,
+          -2.1500000000000004
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 6,
+        "axisOrigin": [
+          -16,
+          0,
+          1.35
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.4500000000000002,
+        "axisOrigin": [
+          -21.5,
+          21.5,
+          2.1500000000000004
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          38.1,
+          -1.5543122344752192e-15,
+          -2.1500000000000004
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          -9.860761315262648e-32,
+          38.1,
+          -2.1500000000000004
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.4500000000000002,
+        "axisOrigin": [
+          21.5,
+          21.5,
+          2.1500000000000004
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 2.3000000000000003,
+        "axisOrigin": [
+          -21.5,
+          -21.5,
+          0.8
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 2.3000000000000003,
+        "axisOrigin": [
+          21.5,
+          -21.5,
+          0.8
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 2.3000000000000003,
+        "axisOrigin": [
+          -21.5,
+          21.5,
+          0.8
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 2.3000000000000003,
+        "axisOrigin": [
+          21.5,
+          21.5,
+          0.8
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          50,
+          22.499999999999996,
+          -37.3
+        ],
+        "axisDir": [
+          1,
+          0,
+          1.1102230246251565e-16
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          50,
+          -22.500000000000004,
+          -37.3
+        ],
+        "axisDir": [
+          1,
+          0,
+          1.1102230246251565e-16
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          -9.860761315262648e-32,
+          -38.1,
+          -9
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          -38.1,
+          -1.5543122344752192e-15,
+          -9
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          38.1,
+          -1.5543122344752192e-15,
+          -9
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "radius": 1.7,
+        "axisOrigin": [
+          -9.860761315262648e-32,
+          38.1,
+          -9
+        ],
+        "axisDir": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}

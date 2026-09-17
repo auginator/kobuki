@@ -1,0 +1,7 @@
+#!/bin/sh
+# Wrapper: brepjs-cad CLI pinned to Node 24 (default nvm node v20.0.0 lacks module.register).
+# The node_modules path is resolved relative to THIS script, so this directory can be
+# moved anywhere without editing paths. (The Node binary stays absolute — it's an nvm path.)
+DIR=$(cd "$(dirname "$0")" && pwd)
+exec /Users/agus/.nvm/versions/node/v24.15.0/bin/node \
+  "$DIR/node_modules/brepjs-cad/dist/cli/main.js" "$@"

@@ -1,0 +1,44 @@
+# Node / TypeScript
+node_modules/
+dist/
+build/
+out/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+
+# Package manager caches
+.pnpm-store/
+.npm/
+.yarn/
+!.yarn/releases/
+!.yarn/plugins/
+!.yarn/cache/
+!.yarn/install-state.gz
+
+# Optional: lockfiles (keep if you want them committed)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
