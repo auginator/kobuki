@@ -4,3 +4,6 @@
 maps/*.posegraph
 maps/*.pgm
 maps/*.yaml
+
+.claude/worktrees
+__pycache__/
