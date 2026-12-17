@@ -34,7 +34,7 @@ Small commits and routine refactors do not require wiki updates. Reserve updates
 
 ## Hard rules
 
-- **The dual-rail power architecture is planned, not built.** See `Wiki/topics/power/power-architecture.md` — status is `planned`. The current live power is the ad-hoc USB-splitter setup. Do not write or speak as if the dual-rail is installed.
+- **Power is the Anker SOLIX** (Pi through the UPS, high-draw sensors through a USB splitter). Dock charging from the Kobuki 19V port is planned, not built — see `Wiki/topics/power/dock-charging.md`. The dual-rail design (decision 003) is superseded; don't propose it.
 - **Do not invent ROS 2 commands.** If a recipe isn't in `Wiki/topics/recipes/` or clearly in the repo, say so rather than guessing.
 - **Interactive verification before implementation** is Gus's preferred working style — prefer `ros2 topic echo` / `ros2 topic info` checks over speculative code.
 - **Production-ready file delivery.** No pseudocode, no partial examples — complete files.

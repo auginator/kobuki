@@ -1,6 +1,9 @@
 # cmd_vel_mux wiring — design spec
 
-**Status:** approved, ready to implement
+**Status:** implemented (commit `21327a9`, 2026-07-29). Arbitration verified
+on-robot via zero-motion bench test (verification steps 1–4); real-drive feel
+check and step 5 (mux resilience) still pending. See
+`Wiki/topics/software/cmd-vel-mux.md`.
 **Date:** 2026-07-28
 **Ticket:** KOB-117 (Regulated Pure Pursuit controller + cmd_vel mux/smoother routing)
 
@@ -109,10 +112,10 @@ The orchestrator is already an rclpy `Node`. Add:
 | File | Change |
 |---|---|
 | `augs_bringup/launch/augs_kobuki_node.launch.py` | Include `cmd_vel_mux` node; swap the stock `kobuki_node.launch.py` include for `kobuki_node_mux.launch.py` (already remaps `/commands/velocity → /mux/output/cmd_vel`, so the base sits downstream of the mux). |
-| `cmd_vel_mux/config/cmd_vel_mux_params.yaml` | Add `estop_hold` subscriber (topic `mux/input/estop_hold`, prio 999, timeout 0.3); set `navigation_stack` topic to `/cmd_vel` (Nav2 stock output) with prio 1; keep `joystick` prio 10, `default` prio 0; align timeouts with the table above. |
+| `augs_bringup/config/cmd_vel_mux_params.yaml` (**new** — as-built deviation: params live in `augs_bringup`, not the vendored `cmd_vel_mux/config/`, so they deploy via `bringup.Dockerfile` without rebuilding the base image; the vendored file is untouched) | Add `estop_hold` subscriber (topic `mux/input/estop_hold`, prio 999, timeout 0.3); set `navigation_stack` topic to `/cmd_vel` (Nav2 stock output) with prio 1; keep `joystick` prio 10, `default` prio 0; align timeouts with the table above. |
 | `slam/launch/joy_teleop.launch.py` | Remap `teleop_twist_joy`'s `cmd_vel → /mux/input/joystick`. |
 | `orchestrator/robot_orchestrator.py` | Add `estop_hold` publisher + executor-thread timer gated on `state.estopped`; `/estop` sets `state.estopped=True` and still stops stacks; add `POST /estop/clear` that sets `state.estopped=False`. Add `estopped: bool = False` to state and surface it in `/status`. |
-| `augs_bringup/CMakeLists.txt` | Ensure `cmd_vel_mux` is a build/exec dependency available at bringup (verify it is built into the base image). |
+| `augs_bringup/CMakeLists.txt` | Install the new `config/` directory. (`cmd_vel_mux` itself is built into the base image from the upstream kobuki metarepo — verified.) |
 
 **Reuse — already present, do not rewrite:**
 - `kobuki_ros/kobuki_node/launch/kobuki_node_mux.launch.py` — base variant that
