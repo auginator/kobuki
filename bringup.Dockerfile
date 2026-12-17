@@ -12,7 +12,8 @@ COPY augs_bringup augs_bringup
 RUN apt-get update && \
   apt-get install -y software-properties-common && \
   add-apt-repository universe && \
-  apt-get install -y ros-humble-rmw-zenoh-cpp
+  apt-get install -y ros-humble-rmw-zenoh-cpp && \
+  apt-get install -y ros-humble-realsense2-description
 
 # Build the new package
 WORKDIR /kobuki

@@ -11,6 +11,7 @@
 
   <exec_depend>kobuki_node</exec_depend>
   <exec_depend>kobuki_description</exec_depend>
+  <exec_depend>realsense2_description</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>ament_index_python</exec_depend>

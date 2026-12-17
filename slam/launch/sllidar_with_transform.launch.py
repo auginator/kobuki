@@ -30,12 +30,19 @@ def generate_launch_description():
     # 57 mm and 343 mm respectively; keeping the mount geometry in the URDF
     # alongside the rest of the robot is what makes that checkable.
 
-    # Foxglove bridge
+    # Foxglove bridge. Raw camera images (~130 Mbit/s) saturate the Pi's Wi-Fi
+    # and take SSH down with them, so only the compressed versions are offered.
+    # The smaller send buffer (default 10 MB) drops late messages sooner instead
+    # of queueing seconds of stale data on a slow link.
     foxglove_bridge = Node(
         package='foxglove_bridge',
         executable='foxglove_bridge',
         name='foxglove_bridge',
-        output='screen'
+        output='screen',
+        parameters=[{
+            'topic_whitelist': [r'^(?!/camera/.*/image(_rect)?_raw$).*'],
+            'send_buffer_limit': 2000000,
+        }]
     )
 
     ld = LaunchDescription()
