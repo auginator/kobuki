@@ -20,6 +20,7 @@
 -->
 <robot name="kobuki_augs" xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:include filename="$(find kobuki_description)/urdf/common_properties.urdf.xacro"/>
+  <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro"/>
 
   <!-- base_footprint is the tree root; kobuki_node provides odom -> base_footprint -->
   <link name="base_footprint"/>
@@ -226,7 +227,7 @@
        Sensors carried by the custom two-part sensor mount.
 
        The mount (custom-kobuki-hardware/sensor_mount.brep.ts) clamps the
-       TurtleBot top plate: RPLidar C1 above, RealSense D435i below on a
+       TurtleBot top plate: RPLidar C1 above, RealSense D435 below on a
        forward-facing wall. Its CAD frame has the origin at the center of the
        4-hole clamp cross on the plate's TOP surface, +X forward / +Y left /
        +Z up - the same convention as ROS, so these are pure translations.
@@ -255,19 +256,26 @@
   </joint>
   <link name="laser"/>
 
-  <!-- RealSense D435i mounting face: the front face of the mount's camera
+  <!-- RealSense D435 mounting face: the front face of the mount's camera
        wall, where the camera's rear M3 holes (45 mm apart) bolt on.
-       CAD X +52, Z -37.3 from the clamp-cross origin; camera aims +X.
-
-       NOTE: this is the MOUNTING FACE, not the camera's optical center. The
-       offset from this face to the D435's own camera_link (and its optical
-       frames) comes from realsense2_description and is added when the driver
-       is integrated - see KOB-108/109/110. Deliberately not guessed here. -->
+       CAD X +52, Z -37.3 from the clamp-cross origin; camera aims +X. -->
   <joint name="camera_mount_joint" type="fixed">
     <origin xyz="0.10915 0 0.3798" rpy="0 0 0" />
     <parent link="base_link"/>
     <child link="camera_mount_link" />
   </joint>
   <link name="camera_mount_link"/>
+
+  <!-- D435 body and camera_link. The macro's origin is the bottom tripod screw,
+       14.9 mm behind the front plate and at the body's underside. The rear face
+       is 25.05 mm behind the front plate and the M3 holes are at mid-height
+       (both from the d435.dae mesh), so from the mounting face the screw is
+       25.05 - 14.9 = 10.15 mm forward and 12.5 mm down.
+       The optical frames are left to the realsense2_camera driver, which
+       publishes them from factory calibration; enabling
+       use_nominal_extrinsics here would give them two parents. -->
+  <xacro:sensor_d435 parent="camera_mount_link" name="camera">
+    <origin xyz="0.01015 0 -0.0125" rpy="0 0 0"/>
+  </xacro:sensor_d435>
 
 </robot>

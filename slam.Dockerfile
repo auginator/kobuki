@@ -33,6 +33,18 @@ RUN apt-get update && \
 RUN mkdir -p src && \
   git clone https://github.com/slamtec/sllidar_ros2.git src/sllidar_ros2
 
+# RealSense D435 driver. diagnostic-updater is listed explicitly to upgrade the
+# base image's copy: the driver links libdiagnostic_updater.so, which the older
+# version does not ship, and apt does not upgrade it on its own.
+# image-transport-plugins makes the driver also publish compressed images.
+RUN apt-get update && \
+  apt-get install -y \
+    ros-humble-diagnostic-updater \
+    ros-humble-image-transport-plugins \
+    ros-humble-realsense2-camera \
+    ros-humble-realsense2-description && \
+  rm -rf /var/lib/apt/lists/*
+
 # Copy packages into the workspace
 COPY launch_agent_interfaces src/launch_agent_interfaces
 COPY slam src/slam
